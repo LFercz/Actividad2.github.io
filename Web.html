@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios JS y AJAX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .section-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        .exercise-box {
+            border: 1px solid #e5e7eb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        /* Estilo para pre-formato en las salidas */
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 0.875rem;
+            padding: 0.5rem;
+            background-color: #f9fafb;
+            border-radius: 0.5rem;
+            border: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <h1 class="text-4xl font-bold text-center text-gray-800 mb-8">
+        Ejercicios de Programación y Demostrador AJAX
+    </h1>
+
+    <!-- SECCIÓN 1: EJERCICIOS BÁSICOS DE JAVASCRIPT -->
+    <div class="section-card">
+        <h2 class="text-2xl font-semibold text-gray-700 mb-6 border-b pb-2">
+            Ejercicios Desarrollo de aplicaciones
+        </h2>
+
+        <!-- Ejercicio 5: Palíndromo -->
+        <div class="exercise-box">
+            <h3 class="text-xl font-medium mb-3 text-indigo-600">1. Detectar Palíndromo</h3>
+            <p class="mb-2 text-sm text-gray-600">Introduce una cadena de texto para verificar si es un palíndromo (se lee igual al derecho y al revés, ignorando acentos, espacios y mayúsculas).</p>
+            <input type="text" id="inputPalindromo" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 mb-3" placeholder="Ej: Anita lava la tina">
+            <button onclick="comprobarPalindromo()" class="w-full bg-indigo-500 text-white p-2 rounded-lg hover:bg-indigo-600 transition duration-150">Comprobar</button>
+            <p id="resultadoPalindromo" class="mt-3 font-semibold"></p>
+        </div>
+
+        <!-- Ejercicio 6: Mayor de Dos Números -->
+        <div class="exercise-box">
+            <h3 class="text-xl font-medium mb-3 text-indigo-600">2. Mayor de Dos Números</h3>
+            <p class="mb-2 text-sm text-gray-600">Introduce dos números para saber cuál es el mayor.</p>
+            <div class="flex space-x-4 mb-3">
+                <input type="number" id="num1" class="w-1/2 p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" placeholder="Número 1">
+                <input type="number" id="num2" class="w-1/2 p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" placeholder="Número 2">
+            </div>
+            <button onclick="encontrarMayor()" class="w-full bg-indigo-500 text-white p-2 rounded-lg hover:bg-indigo-600 transition duration-150">Encontrar Mayor</button>
+            <p id="resultadoMayor" class="mt-3 font-semibold"></p>
+        </div>
+
+        <!-- Ejercicio 7: Listar Vocales -->
+        <div class="exercise-box">
+            <h3 class="text-xl font-medium mb-3 text-indigo-600">3. Escribir Vocales de una Frase</h3>
+            <p class="mb-2 text-sm text-gray-600">Introduce una frase para listar las vocales que contiene.</p>
+            <input type="text" id="inputVocales" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 mb-3" placeholder="Ej: La programación es genial">
+            <button onclick="listarVocales()" class="w-full bg-indigo-500 text-white p-2 rounded-lg hover:bg-indigo-600 transition duration-150">Listar Vocales</button>
+            <p id="resultadoListaVocales" class="mt-3 font-semibold"></p>
+        </div>
+
+        <!-- Ejercicio 8: Contar Vocales -->
+        <div class="exercise-box">
+            <h3 class="text-xl font-medium mb-3 text-indigo-600">4. Contar Ocurrencias de Vocales</h3>
+            <p class="mb-2 text-sm text-gray-600">Introduce una frase para contar cuántas veces aparece cada vocal.</p>
+            <input type="text" id="inputContadorVocales" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 mb-3" placeholder="Ej: Esto es una prueba de vocales">
+            <button onclick="contarVocales()" class="w-full bg-indigo-500 text-white p-2 rounded-lg hover:bg-indigo-600 transition duration-150">Contar Vocales</button>
+            <div id="resultadoContadorVocales" class="mt-3"></div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 2: DEMOSTRADOR AJAX (XMLHttpRequest) -->
+    <div class="section-card">
+        <h2 class="text-2xl font-semibold text-gray-700 mb-6 border-b pb-2">
+            Demostrador de Peticiones AJAX (XMLHttpRequest)
+        </h2>
+
+        <div class="mb-4">
+            <label for="urlInput" class="block text-sm font-medium text-gray-700 mb-1">URL de Destino:</label>
+            <!-- 6. Al cargar la página, el cuadro de texto debe mostrar por defecto la URL de la propia página. -->
+            <input type="text" id="urlInput" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500" value="">
+        </div>
+
+        <!-- 7. Al pulsar el botón Mostrar Contenidos, se debe descargar mediante peticiones AJAX -->
+        <button onclick="mostrarContenidos()" class="w-full bg-green-600 text-white p-2 rounded-lg hover:bg-green-700 transition duration-150 mb-6">
+            Mostrar Contenidos
+        </button>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- 8. Estados de la petición -->
+            <div>
+                <h3 class="text-lg font-semibold text-gray-700 mb-2">Estados de la Petición (ReadyState)</h3>
+                <div id="estadoPeticion" class="p-3 bg-yellow-50 text-yellow-800 rounded-lg font-mono">No iniciada (0)</div>
+            </div>
+
+            <!-- 10. Código y texto de la respuesta del servidor -->
+            <div>
+                <h3 class="text-lg font-semibold text-gray-700 mb-2">Código de Estado y Texto</h3>
+                <div id="codigoEstado" class="p-3 bg-blue-50 text-blue-800 rounded-lg font-mono">Código: N/A | Texto: N/A</div>
+            </div>
+
+            <!-- 9. Contenido de todas las cabeceras de la respuesta -->
+            <div class="md:col-span-2">
+                <h3 class="text-lg font-semibold text-gray-700 mb-2">Cabeceras HTTP de la Respuesta</h3>
+                <pre id="cabecerasHttp" class="h-32 overflow-auto bg-gray-50 text-gray-700">Esperando respuesta del servidor...</pre>
+            </div>
+
+            <!-- 7. Contenido de la respuesta recibida del servidor -->
+            <div class="md:col-span-2">
+                <h3 class="text-lg font-semibold text-gray-700 mb-2">Contenidos del Archivo</h3>
+                <pre id="contenidoArchivo" class="h-64 overflow-auto bg-gray-100 text-gray-800">El contenido descargado aparecerá aquí...</pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Función para limpiar texto: quitar acentos y convertir a minúsculas
+        function limpiarCadena(cadena) {
+            return cadena.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, '');
+        }
+
+        /* ---------------------------------------------------- */
+        /* FUNCIONES PARA EJERCICIOS BÁSICOS (5, 6, 7, 8) */
+        /* ---------------------------------------------------- */
+
+        // 5. Palíndromo
+        function comprobarPalindromo() {
+            const input = document.getElementById('inputPalindromo').value;
+            const resultado = document.getElementById('resultadoPalindromo');
+            
+            if (!input) {
+                resultado.textContent = "Por favor, introduce una frase.";
+                resultado.className = 'mt-3 font-semibold text-red-500';
+                return;
+            }
+
+            const cadenaLimpia = limpiarCadena(input);
+            const cadenaInvertida = cadenaLimpia.split('').reverse().join('');
+
+            if (cadenaLimpia === cadenaInvertida) {
+                resultado.textContent = `"${input}" ES un palíndromo.`;
+                resultado.className = 'mt-3 font-semibold text-green-600';
+            } else {
+                resultado.textContent = `"${input}" NO es un palíndromo. (Comprobado: ${cadenaLimpia} vs ${cadenaInvertida})`;
+                resultado.className = 'mt-3 font-semibold text-red-600';
+            }
+        }
+
+        // 6. Mayor de Dos Números
+        function encontrarMayor() {
+            const num1Input = document.getElementById('num1');
+            const num2Input = document.getElementById('num2');
+            const resultado = document.getElementById('resultadoMayor');
+
+            const n1 = parseFloat(num1Input.value);
+            const n2 = parseFloat(num2Input.value);
+
+            if (isNaN(n1) || isNaN(n2)) {
+                resultado.textContent = "Por favor, introduce dos números válidos.";
+                resultado.className = 'mt-3 font-semibold text-red-500';
+                return;
+            }
+            
+            if (n1 > n2) {
+                resultado.textContent = `El mayor es: ${n1}`;
+                resultado.className = 'mt-3 font-semibold text-green-600';
+            } else if (n2 > n1) {
+                resultado.textContent = `El mayor es: ${n2}`;
+                resultado.className = 'mt-3 font-semibold text-green-600';
+            } else {
+                resultado.textContent = `Ambos números son iguales: ${n1}`;
+                resultado.className = 'mt-3 font-semibold text-gray-600';
+            }
+        }
+
+        // 7. Listar Vocales
+        function listarVocales() {
+            const frase = document.getElementById('inputVocales').value;
+            const resultado = document.getElementById('resultadoListaVocales');
+            
+            if (!frase) {
+                resultado.textContent = "Por favor, introduce una frase.";
+                resultado.className = 'mt-3 font-semibold text-red-500';
+                return;
+            }
+
+            const fraseLimpia = limpiarCadena(frase);
+            const vocalesEncontradas = new Set();
+            const vocales = 'aeiou';
+
+            for (const char of fraseLimpia) {
+                if (vocales.includes(char)) {
+                    vocalesEncontradas.add(char);
+                }
+            }
+
+            if (vocalesEncontradas.size > 0) {
+                const lista = Array.from(vocalesEncontradas).join(', ').toUpperCase();
+                resultado.textContent = `Vocales encontradas: ${lista}`;
+                resultado.className = 'mt-3 font-semibold text-green-600';
+            } else {
+                resultado.textContent = 'No se encontraron vocales en la frase.';
+                resultado.className = 'mt-3 font-semibold text-gray-600';
+            }
+        }
+
+        // 8. Contar Vocales
+        function contarVocales() {
+            const frase = document.getElementById('inputContadorVocales').value;
+            const resultado = document.getElementById('resultadoContadorVocales');
+            
+            if (!frase) {
+                resultado.innerHTML = "<p class='font-semibold text-red-500'>Por favor, introduce una frase.</p>";
+                return;
+            }
+
+            const fraseLimpia = limpiarCadena(frase);
+            const contador = { 'a': 0, 'e': 0, 'i': 0, 'o': 0, 'u': 0 };
+            const vocales = 'aeiou';
+
+            for (const char of fraseLimpia) {
+                if (vocales.includes(char)) {
+                    contador[char]++;
+                }
+            }
+
+            let html = '<ul class="list-disc ml-5">';
+            let total = 0;
+            for (const vocal in contador) {
+                html += `<li><span class="font-bold text-lg text-indigo-700">${vocal.toUpperCase()}</span>: ${contador[vocal]} veces</li>`;
+                total += contador[vocal];
+            }
+            html += `</ul><p class="mt-2 font-bold text-gray-700">Total de vocales encontradas: ${total}</p>`;
+            resultado.innerHTML = html;
+        }
+
+
+        /* ---------------------------------------------------- */
+        /* FUNCIONES PARA DEMOSTRADOR AJAX (6-10 / 11-15) */
+        /* ---------------------------------------------------- */
+
+        // Mapeo de readyState a texto descriptivo
+        const readyStateMap = {
+            0: "No iniciada (UNSENT)",
+            1: "Cargando (OPENED)",
+            2: "Cabeceras recibidas (HEADERS_RECEIVED)",
+            3: "Descargando/Procesando (LOADING)",
+            4: "Completada (DONE)"
+        };
+
+        const estadoPeticion = document.getElementById('estadoPeticion');
+        const codigoEstado = document.getElementById('codigoEstado');
+        const cabecerasHttp = document.getElementById('cabecerasHttp');
+        const contenidoArchivo = document.getElementById('contenidoArchivo');
+
+        // Función para actualizar el estado de la petición (8/13)
+        function actualizarEstado(xhr) {
+            const state = xhr.readyState;
+            estadoPeticion.textContent = `${readyStateMap[state]} (${state})`;
+            
+            // Colorear según el estado
+            let colorClass = 'bg-yellow-50 text-yellow-800'; // Default para 0, 1, 2, 3
+            if (state === 4) {
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    colorClass = 'bg-green-50 text-green-800'; // Éxito
+                } else if (xhr.status >= 400) {
+                    colorClass = 'bg-red-50 text-red-800'; // Error
+                } else {
+                    colorClass = 'bg-blue-50 text-blue-800'; // Otros
+                }
+            }
+            estadoPeticion.className = 'p-3 rounded-lg font-mono ' + colorClass;
+        }
+
+        // Función principal para la petición AJAX (7/12)
+        function mostrarContenidos() {
+            const url = document.getElementById('urlInput').value;
+
+            // Reiniciar áreas de resultado
+            codigoEstado.textContent = 'Código: N/A | Texto: N/A';
+            cabecerasHttp.textContent = 'Esperando respuesta del servidor...';
+            contenidoArchivo.textContent = 'El contenido descargado aparecerá aquí...';
+            actualizarEstado({ readyState: 0, status: 0 }); // Iniciar en estado 0
+
+            const xhr = new XMLHttpRequest();
+
+            xhr.onreadystatechange = function() {
+                // Actualizar estado en cada cambio (8/13)
+                actualizarEstado(xhr);
+
+                if (xhr.readyState === 4) {
+                    // Petición completada
+
+                    // 10/15. Código y texto de la respuesta del servidor
+                    codigoEstado.textContent = `Código: ${xhr.status} | Texto: ${xhr.statusText}`;
+
+                    // 9/14. Cabeceras HTTP de la respuesta
+                    try {
+                        cabecerasHttp.textContent = xhr.getAllResponseHeaders() || 'No se pudieron obtener cabeceras o la URL es local/no permite CORS.';
+                    } catch (e) {
+                         cabecerasHttp.textContent = `Error al obtener cabeceras: ${e.message}`;
+                    }
+
+                    // 7/12. Contenido de la respuesta (Si fue exitosa)
+                    if (xhr.status >= 200 && xhr.status < 300) {
+                        // Limitar contenido para visualización si es muy largo
+                        const responseText = xhr.responseText;
+                        if (responseText.length > 2048) {
+                            contenidoArchivo.textContent = responseText.substring(0, 2048) + '\n\n... [CONTENIDO TRUNCADO, DEMASIADO LARGO] ...';
+                        } else {
+                            contenidoArchivo.textContent = responseText;
+                        }
+                    } else if (xhr.status !== 0) {
+                        contenidoArchivo.textContent = `ERROR ${xhr.status} (${xhr.statusText}): No se pudo cargar el contenido. Esto puede deberse a CORS, URL incorrecta, o fallo del servidor.`;
+                    } else {
+                         contenidoArchivo.textContent = `ERROR: No se recibió respuesta. Verifica la URL y la configuración de CORS.`;
+                    }
+                }
+            };
+
+            // Manejo de errores de red (para estado 0)
+            xhr.onerror = function() {
+                actualizarEstado({ readyState: 4, status: 0 });
+                codigoEstado.textContent = 'Código: 0 | Texto: Error de Red';
+                contenidoArchivo.textContent = 'ERROR DE RED: No se pudo conectar con el servidor. Verifica tu conexión o la URL.';
+            };
+            
+            try {
+                xhr.open('GET', url, true);
+                xhr.send();
+            } catch (e) {
+                // Manejar error si la URL es inválida antes de enviar
+                actualizarEstado({ readyState: 4, status: 0 });
+                codigoEstado.textContent = 'Código: N/A | Texto: Error de Sintaxis';
+                contenidoArchivo.textContent = `ERROR: La URL introducida es inválida: ${e.message}`;
+            }
+        }
+
+        /* ---------------------------------------------------- */
+        /* INICIALIZACIÓN (6/11) */
+        /* ---------------------------------------------------- */
+        window.onload = function() {
+            // 6/11. Al cargar la página, el cuadro de texto debe mostrar por defecto la URL de la propia página.
+            const urlInput = document.getElementById('urlInput');
+            if (urlInput) {
+                urlInput.value = window.location.href;
+            }
+        }
+    </script>
+
+</body>
+</html>
